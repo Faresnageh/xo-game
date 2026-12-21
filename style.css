@@ -21,8 +21,48 @@ body {
 
 h1 {
   font-size: 2.5rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
   color: #38bdf8;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.score-box {
+  background-color: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  min-width: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.score-label {
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.score-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.score-value.x {
+  color: #38bdf8;
+}
+
+.score-value.o {
+  color: #f472b6;
+}
+
+.score-value.draw {
+  color: #fbbf24;
 }
 
 .status {
@@ -93,6 +133,15 @@ h1 {
   background-color: #0ea5e9;
 }
 
+.btn-secondary {
+  background-color: #334155;
+  color: #f8fafc;
+}
+
+.btn-secondary:hover {
+  background-color: #475569;
+}
+
 @media (max-width: 400px) {
   .board {
     grid-template-columns: repeat(3, 85px);
@@ -103,5 +152,10 @@ h1 {
     width: 85px;
     height: 85px;
     font-size: 2rem;
+  }
+
+  .score-box {
+    min-width: 78px;
+    padding: 0.5rem 0.7rem;
   }
 }
