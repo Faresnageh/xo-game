@@ -17,6 +17,16 @@ const winningCombinations = [
   [2, 4, 6],
 ];
 
+function checkWinner() {
+  for (const combo of winningCombinations) {
+    const [a, b, c] = combo;
+    if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+      return combo;
+    }
+  }
+  return null;
+}
+
 function handleCellClick(event) {
   const cell = event.target;
   const index = Number(cell.getAttribute('data-index'));
@@ -29,6 +39,13 @@ function handleCellClick(event) {
   cell.textContent = currentPlayer;
   cell.classList.add(currentPlayer.toLowerCase());
   cell.disabled = true;
+
+  const winCombo = checkWinner();
+  if (winCombo) {
+    isGameActive = false;
+    statusText.textContent = `Player ${currentPlayer} wins!`;
+    return;
+  }
 
   currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
   statusText.textContent = `Player ${currentPlayer}'s turn`;
