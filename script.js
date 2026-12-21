@@ -44,6 +44,13 @@ function handleCellClick(event) {
   if (winCombo) {
     isGameActive = false;
     statusText.textContent = `Player ${currentPlayer} wins!`;
+    winCombo.forEach((i) => cells[i].classList.add('win'));
+    return;
+  }
+
+  if (!board.includes('')) {
+    isGameActive = false;
+    statusText.textContent = "It's a draw!";
     return;
   }
 
