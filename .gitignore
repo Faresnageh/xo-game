@@ -1,0 +1,8 @@
+*.env
+.env*
+*.log
+.log*
+dist/
+node_modules/
+obj/
+bin/
